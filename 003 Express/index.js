@@ -1,20 +1,19 @@
 import express from 'express'
 import chalk from 'chalk'
 import productRoute from './Routes/products.routes.js'
-import database from './Db/database.js'
-
-console.log(database.users)
+import userRoutes from './Routes/user.routes.js'
+import categoryRoutes from './Routes/category.routes.js'
+import orderRoutes from "./Routes/orders.route.js"
 const app = express();
 
 //middleware
 app.use(express.json())
 
-app.post('/add-product', (req, res) => {
-  // save product here
-  res.status(201).json({ message: 'Product added' });
-});
 
 app.use("/products", productRoute)
+app.use("/users", userRoutes)
+app.use("/categories", categoryRoutes)
+app.use("/orders", orderRoutes)
 
 //health endpoint
 app.get("/health", (req, res) => {
