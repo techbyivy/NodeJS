@@ -2,6 +2,8 @@ import database from '../Db/database.js'
 const reviews = database.reviews
 const products= database.products
 const users= database.users
+const orders= database.orders
+const orderItems= database.order_items
 
 //get all reviews
 export const getAllReviews= (req, res) => {
@@ -54,6 +56,17 @@ export const addReview = (req, res) => {
     if (!users.find((u) => u.id === Number(user_id))) {
         return res.status(404).json({ error: "user not found" })
     }
+
+const userOrderIds = orders
+    .filter((o) => o.user_id === Number(user_id))
+    .map((o) => o.id)
+
+const hasPurchased = orderItems.some(
+    (item) => userOrderIds.includes(item.order_id) && item.product_id === Number(product_id)
+)
+if (!hasPurchased) {
+    return res.status(403).json({ error: "only users who bought this product can review it" })
+}
 
     const alreadyReviewed = reviews.some(
         (r) => r.product_id === Number(product_id) && r.user_id === Number(user_id)
